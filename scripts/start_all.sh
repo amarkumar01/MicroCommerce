@@ -4,12 +4,17 @@ set -euo pipefail
 ROOT="$(pwd)"
 export PYTHONPATH="$ROOT/shared/python"
 mkdir -p .runtime
+UVICORN="$ROOT/.venv/bin/uvicorn"
+
+if [ ! -x "$UVICORN" ]; then
+  UVICORN="uvicorn"
+fi
 
 start_service() {
   local name="$1"
   local directory="$2"
   local port="$3"
-  (cd "$directory" && uvicorn app.main:app --host 127.0.0.1 --port "$port") > ".runtime/$name.log" 2>&1 &
+  (cd "$directory" && "$UVICORN" app.main:app --host 127.0.0.1 --port "$port") > ".runtime/$name.log" 2>&1 &
   echo "$!" > ".runtime/$name.pid"
   echo "started $name on $port"
 }
