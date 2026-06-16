@@ -1,0 +1,26 @@
+body {
+  background: #f7f8fa;
+}
+
+.toolbar {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.nav {
+  overflow-x: auto;
+}
+
+.page {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.title {
+  margin-bottom: 12px;
+}
+
+.panel {
+  border-radius: 8px;
+}

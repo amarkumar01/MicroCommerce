@@ -1,0 +1,33 @@
+{
+  "envelope": {
+    "event_id": "UUID",
+    "event_type": "string",
+    "event_version": "1.0",
+    "source": "service-name",
+    "correlation_id": "UUID",
+    "occurred_at": "UTC ISO-8601 timestamp",
+    "data": "object"
+  },
+  "events": [
+    "user.registered",
+    "user.logged_in",
+    "seller.registered",
+    "seller.approved",
+    "product.created",
+    "product.updated",
+    "inventory.updated",
+    "inventory.low_stock",
+    "cart.item_added",
+    "order.created",
+    "order.cancelled",
+    "payment.succeeded",
+    "payment.failed",
+    "payment.refunded",
+    "shipment.created",
+    "shipment.dispatched",
+    "shipment.delivered",
+    "review.created",
+    "product.viewed",
+    "search.performed"
+  ]
+}

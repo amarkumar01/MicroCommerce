@@ -1,0 +1,26 @@
+[tool.black]
+line-length = 160
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"gateway/app/main.py" = ["E402"]
+"scripts/seed_data.py" = ["E402"]
+"services/*/app/main.py" = ["E402"]
+"tests/**/*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+disallow_untyped_decorators = false
+packages = ["microcommerce"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["shared/python"]
