@@ -1,0 +1,15 @@
+.git
+.agents
+.codex
+.venv
+node_modules
+dist
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.runtime
+*.log
+.env
+.DS_Store

@@ -1,0 +1,24 @@
+FROM node:24-alpine AS build
+
+WORKDIR /app
+
+ARG APP_PATH
+ARG VITE_API_BASE_URL
+
+COPY ${APP_PATH}/package.json /app/package.json
+COPY ${APP_PATH}/index.html /app/index.html
+COPY ${APP_PATH}/tsconfig.json /app/tsconfig.json
+COPY ${APP_PATH}/vite.config.ts /app/vite.config.ts
+COPY ${APP_PATH}/src /app/src
+
+RUN npm install
+
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+RUN npm run build
+
+FROM nginx:1.27-alpine
+
+COPY nginx.frontend.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 80
